@@ -91,7 +91,9 @@ mount --bind "$root" /run/traverse-test-source
 mount -o remount,bind,ro /run/traverse-test-source
 ip link set lo up
 ip link add traverse-test0 type dummy
-ip addr add 192.0.2.2/24 dev traverse-test0
+# Use an actual RFC1918 LAN address. Documentation addresses do not exercise
+# Chrome's private-address ICE candidate checks.
+ip addr add 172.31.255.2/24 dev traverse-test0
 ip link set traverse-test0 up
 printf 1024 > /proc/sys/net/ipv4/ip_unprivileged_port_start
 gcc "$root/tests/x11_input_probe.c" -o /tmp/x11-probe -lX11 -lXtst
